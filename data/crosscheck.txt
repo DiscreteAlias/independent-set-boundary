@@ -1,0 +1,6 @@
+All 7865 Newton coefficients verified by multiplication in the series ring.
+Figure bounds, in thousandths of the displayed unit: 108 2199 2623
+Figure bounds, in thousandths of the displayed unit: 117 -1971 -1608
+All six polynomial identities verified at 1950 determining grid entries.
+Degree-two finite scan agrees at all 38 sizes, 20539 orders tested.
+Period formula checked for d = 2,...,10000. Examples [(2, 16), (3, 36), (4, 48), (5, 5), (16, 24), (17, 17), (32, 32), (48, 72)]

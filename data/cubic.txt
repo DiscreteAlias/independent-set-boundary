@@ -1,0 +1,12 @@
+Local maximum E 82/95 at k = 6
+Local maximum D 3244873/10424128 at k = 9
+Cubic component bounds and remainder estimates passed.
+Four cubic blocks of girth at least eight and all base sizes verified.
+7865 Newton coefficients checked, 242 zeros. Strict witnesses for k = 4,...,124.
+Minimum lattice distances below and above the cubic quadratic: 2/27 7/27
+exclusion 14 degrees 22 12 positive coefficients 167
+exclusion 15 degrees 22 12 positive coefficients 167
+exclusion 16 degrees 22 12 positive coefficients 167
+witness 14 degrees 22 12 positive coefficients 299
+witness 15 degrees 22 12 positive coefficients 299
+witness 16 degrees 22 12 positive coefficients 299

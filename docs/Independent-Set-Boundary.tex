@@ -1,0 +1,1024 @@
+% A standalone draft. Compile three times with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,array,booktabs}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.91in,top=1.03in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{microtype,xcolor,graphicx,fancyhdr,needspace,tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{accent}{HTML}{164F61}
+\definecolor{quiet}{HTML}{475963}
+\definecolor{rulecolor}{HTML}{88A7AE}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Independent sets in regular and one-edge-deficient bipartite graphs},
+ pdfsubject={The exact cubic boundary and an eventual formula for each fixed degree},
+ pdfkeywords={independence polynomial, bipartite graph, coefficient inequality, hard-core model}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape\color{quiet}Independent sets in bipartite graphs}
+\fancyhead[R]{\small\color{quiet}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\ #1}{}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .35pt\hfill}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\textfloatsep}{15pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\RR}{R_{\ast}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Gcal}{\mathcal G}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\loopser}{\mathcal L}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\coeff}[2]{[#1^{#2}]}
+\newcommand{\nrm}[1]{\lVert #1\rVert_r}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Pstar}{P_d(k)}
+\newcommand{\Mstar}{M_d(N,k)}
+\newcommand{\bound}{b_3(k)}
+\newcommand{\tri}{\Delta_3(N,k)}
+\newcommand{\ff}{\tfrac}
+\newcommand{\Ethree}{\{2,5,6,9,36,45,72,81,108\}}
+\newcommand{\Etwo}{\{2,5,8,11,21,24,37\}}
+\newcommand{\tref}[1]{Theorem~\ref{#1}}
+\newcommand{\lref}[1]{Lemma~\ref{#1}}
+\newcommand{\sref}[1]{Section~\ref{#1}}
+\newcommand{\sfrac}[2]{\tfrac{#1}{#2}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\begin{document}
+\thispagestyle{plain}
+\phantomsection
+\pdfbookmark[1]{Abstract}{abs}
+\begin{center}
+{\small\scshape\color{quiet}Lunars Research\enspace$\cdot$\enspace Revised draft\enspace$\cdot$\enspace December 2026\par}
+\vspace{13pt}
+{\fontsize{21}{25}\selectfont\bfseries Independent sets in regular and\\[2pt] one-edge-deficient bipartite graphs\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+What is the last order at which a cubic graph can have at least as many independent $k$-sets as a graph with one fewer edge and maximum degree three? We compare balanced bipartite graphs of the same order divisible by six. For every $k\ge2$ the last such order is $6\lfloor(9k^2-29k+72)/36\rfloor$ except at nine indices, where it is six smaller. The last exception is $108$. We use zero if no order qualifies. For each fixed degree $d\ge2$ the boundary eventually equals the largest multiple of $2d$ strictly below an explicit rational quadratic. We compute a negative correction of order $1/k$ to the continuous transition. Its sign resolves equality on the degree-two lattice. The exact degree-two formula also follows from the earlier matching boundary by taking line graphs. Our main estimate groups edge sets around a shortest cycle to bound individual coefficients from below for all deficient graphs.
+\end{abstract}
+\section{The last qualifying order}\label{sec:results}
+
+Write $i_k(X)$ for the number of independent $k$-element vertex sets in a graph $X$, and $I_X(z)=\sum_j i_j(X)z^j$. Throughout, graphs are finite, simple and bipartite with two parts of size $N/2$. They may be disconnected. Fix integers $d,k\ge2$. At each order $N\in 2d\pos$, let $\Rcal_d(N)$ consist of the $d$-regular graphs and let $\Gcal_d(N)$ consist of the graphs of maximum degree at most $d$ with $dN/2-1$ edges. The sum of the degrees on each side shows that a graph in $\Gcal_d(N)$ has one vertex of degree $d-1$ on each side. We call these two vertices the \emph{defects}.
+
+Choose $R\in\Rcal_d(N)$ and $G\in\Gcal_d(N)$ independently. Define
+\[
+ B_d(k)=\sup\bigl(\{0\}\cup
+ \{N\in 2d\pos:\ i_k(G)\le i_k(R)\ \text{for some }G,R\}\bigr).
+\]
+Ties count. We write $\ind_E$ for the indicator of a set $E$. Deleting an edge from $R$ preserves every independent set of $R$, whereas an unrelated $G$ can have strictly fewer independent sets of a given size.
+
+\begin{theorem}[Exact cubic boundary]\label{thm:cubic}
+For $k\ge2$ and $E_3=\Ethree$,
+\begin{equation}\label{eq:cubic}
+ \boxed{\displaystyle B_3(k)=6\fl{\frac{9k^2-29k+72}{36}}-6\cdot\ind_{E_3}(k).}
+\end{equation}
+For $k\ge4$ some pair at $N=B_3(k)$ satisfies $i_k(G)<i_k(R)$. At every larger admissible order all pairs satisfy $i_k(G)>i_k(R)$. The uncorrected floor holds permanently from $k=109$, and the residual $B_3(k)-(9k^2-29k)/6$ has least eventual period $36$.
+\end{theorem}
+
+For example, $B_3(108)=16\,980$. At $16\,986$ the regular graph loses against every deficient graph, even when the regular graph is a union of complete bipartite blocks. A proof must also exclude every later reversal.
+
+\subsection{The fixed-degree formula}
+The cubic expression is a special case of a rational quadratic. For $d\ge2$ set
+\begin{equation}\label{eq:abc}
+\begin{aligned}
+ a&=\frac{d(d-1)^2}{8},&
+ b&=-5a+\frac{2(d+1)}3,\\
+ c&=6a+\frac{7d-5}{3}+\frac{68-52d(d-1)}{9d(d-1)^2},&
+ \Pstar&=ak^2+bk+c.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Every fixed degree]\label{thm:general}
+For each fixed $d\ge2$ and all sufficiently large $k$,
+\begin{equation}\label{eq:fixed}
+ B_d(k)=\max\{N\in2d\Z:N<\Pstar\}
+       =2d\left(\cl{\frac{\Pstar}{2d}}-1\right).
+\end{equation}
+There is a strict witness at this order. The starting index may depend on $d$.
+\end{theorem}
+
+The strict inequality in \eqref{eq:fixed} matters only for $d=2$. The next term explains why. Define
+\begin{equation}\label{eq:e}
+ e=-\frac{8(435d^5-1575d^4+1529d^3-201d^2+1044d-616)}
+             {135d^2(d-1)^4}.
+\end{equation}
+In \tref{thm:correction} we give a precise coefficient interpretation of the continuous transition
+\[
+ \Pstar+\frac{e}{k}+O_d(k^{-2}).
+\]
+In particular, $e<0$ for all $d\ge2$. For $d=3$ the quadratic is
+$P_3(k)=(9k^2-29k)/6+326/27$. The constant exceeds $12$ by only $2/27$, and the preceding linear and quadratic terms lie in $\frac13\Z$. Rounding therefore gives exactly the floor in \eqref{eq:cubic}. At $d=2$ the quadratic hits a multiple of four on two residue classes.
+
+\noindent The next statement follows from the degree-two matching theorem in~\cite{MB} by restricting the permitted orders. We include a direct proof in \sref{sec:two}.
+
+\begin{theorem}[Degree two, from \cite{MB}]\label{thm:two}
+For $k\ge2$ and $E_2=\Etwo$,
+\begin{equation}\label{eq:two}
+ \boxed{\displaystyle B_2(k)=4\fl{\frac{k^2+3k+9}{16}}-4\cdot\ind_{E_2}(k).}
+\end{equation}
+The floor holds permanently from $k=38$. The boundary is attained strictly for every $k\ge6$. At $k=3,4,5$ it is attained only by ties.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$d$ & $a$ & $b$ & $c$ & $e$\\
+\midrule
+2 & $1/4$ & $3/4$ & $5/2$ & $-24$\\
+3 & $3/2$ & $-29/6$ & $326/27$ & $-2012/243$\\
+4 & $9/2$ & $-115/6$ & $2669/81$ & $-14044/2187$\\
+5 & $10$ & $-46$ & $1373/20$ & $-2619/500$\\
+\bottomrule
+\end{tabular}
+\caption{The coefficients of $k^2,k,1,k^{-1}$ in the continuous approximation. Only the first three enter the eventual rounding rule.}\label{tab:coeffs}
+\end{table}
+
+\subsection{What determines the boundary?}
+The missing edge gives $G$ one extra independent pair. The first term that can compensate for this gain in $R$ comes from four-cycles. An edge belongs to at most $(d-1)^2$ four-cycles, so $R$ contains at most $aN$ of them~\cite[Lemma~8.2]{FKM}. Equality holds for
+\[
+ \RR=\frac{N}{2d}K_{d,d},
+\]
+where a multiple of a graph denotes a disjoint union. At small density each extra power in the independence polynomial costs about $k/N$ in the coefficient comparison. Two extra powers therefore make the relative size of the four-cycle contribution approximately $aN(k/N)^2$. The balance occurs near $N=ak^2$.
+
+To determine the last admissible order one needs accuracy on the scale of a single step $2d$. The contribution from two distinct complete blocks starts in degree eight. Summed over all unordered pairs of blocks and normalized by a coefficient two places below $k$, it has size of order $N^2(k/N)^6$. At $N\asymp k^2$ this is of order $k^{-2}$, the same order as the effect of shifting $N$ by a constant.
+
+\subsection{Related work}
+Kahn~\cite{Kahn} proved the extremal bound for the total number of independent sets in regular bipartite graphs and proposed its coefficientwise form. Alexander and Mink~\cite[Corollaries~2.2 and~2.3, Theorem~1.9]{AM} give the low-order formulas and the regular bound at size four. Davies, Jenssen and Perkins~\cite[Theorem~3, Lemma~6 and Theorem~7]{DJP} proved the coefficientwise bound for all sufficiently large orders at fixed degree, with strictness off the extremizer for $4\le k\le N/2$. Their small-density comparison exploits a deficit of four-cycles. Mani and Mittal~\cite[Theorems~1.1 and~1.2]{MM} prove the regular upper bound for all orders divisible by $2d$ and give a coefficientwise upper bound under a degree cap and an edge lower bound.
+
+Theorem~16 of~\cite{DJP} gives a small-density lower bound for regular graphs under an odd girth parameter and a strict optimality hypothesis. Our comparison requires a \emph{lower} bound on every deficient graph. Together with a construction, this must resolve the sign of a difference at consecutive admissible orders. We include proofs of the regular estimates needed here as well. On the lower side, the tree factor in \sref{sec:identity} occurs in Csikv\'ari's bound at positive activity~\cite[Theorem~8.1]{Csikvari}, with $\alpha=y/(1+y)$. See also Ruozzi~\cite[Corollary~4.2 and \S4.2]{Ruozzi}. A pointwise inequality between generating functions need not hold coefficientwise. We use a loop expansion~\cite{Bethe,CC,SWW,WF} and bound the signed terms after coefficient extraction, uniformly in the length of the shortest selected cycle.
+
+The matching boundary~\cite{MB} compares matching counts at equal edge counts and allows variable part sizes. It provides precedents for strict rounding, the study of periods and the local change to a high-girth witness. In degree two the earlier result implies the full answer here, as we detail in \sref{sec:two}. For $d\ge3$, the line graph of a $d$-regular graph contains a triangle. Conversely, a bipartite $d$-regular graph contains an induced claw and hence cannot be a line graph. The degree-two correspondence stops there.
+
+\subsection{Plan of the proof}
+Section~\ref{sec:identity} separates the contribution of the defects from the contributions of cycles. Sections~\ref{sec:cubic} and~\ref{sec:sign} prove \tref{thm:cubic} without appealing to any unspecified large-order threshold. Sections~\ref{sec:general} and~\ref{sec:expansion} prove the uniform comparison for fixed degree, the correction term and \tref{thm:general}. Section~\ref{sec:two} proves \tref{thm:two}. Exact finite calculations are described where they enter, with replication instructions in Appendix~\ref{sec:verify}.
+\section{An expansion with two defects}\label{sec:identity}
+
+We use a common change of variable for both graph classes. Set
+\[
+ z=\frac{y}{(1-y)^d},\qquad
+ \tau(y)=\frac{1+y}{(1-y^2)^{d/2}},\qquad
+ A=N-dk+1,
+\]
+and define
+\begin{equation}\label{eq:kernel}
+ \K(y)=(1+(d-1)y)(1-y)^{-A}(1-y^2)^{-(d-2)N/2},
+ \qquad \K^+(y)=\frac{\K(y)}{1-y^2}.
+\end{equation}
+We use shifted indices
+\[
+ W_j=[y^{k-j}]\K,\qquad V_j=[y^{k-j}]\K^+.
+\]
+For $j>k$ both are zero. When $A>0$ both are positive for $0\le j\le k$. All series identities at the origin can be read formally.
+
+\subsection{The edge expansion}
+For $X=R,G$ let $f_X$ be $0,1$, respectively. At each vertex $v$ take an independent formal variable $Z_v$ with values $1,-y$. The two weights are $y/(1+y),1/(1+y)$ at a full vertex and $y,1-y$ at a defect. Let $m_{v,j}=\EE Z_v^j$. For $j\ge1$ these moments are
+\[
+ m_{v,j}=
+ \begin{cases}
+ (y+(-y)^j)/(1+y),&v\text{ full},\\
+ y+(1-y)(-y)^j,&v\text{ a defect}.
+ \end{cases}
+\]
+Both zeroth moments are one. Put
+\begin{equation}\label{eq:loops}
+ \loopser_X(y)=\EE\prod_{uv\in E(X)}(1-Z_uZ_v)
+   =\sum_{J\subseteq E(X)}(-1)^{|J|}\prod_{v\in V(X)}m_{v,\deg_J(v)} .
+\end{equation}
+
+For full vertices this is the binary loop identity of Watanabe and Fukumizu~\cite[Theorem~1, (6)]{WF}. In their notation take $\xi=\sqrt y$, $\beta=-y$ and $Z=\sqrt y\,x\xi^{-x}$ for $x=\pm1$. The same moments occur in the independent-set expansion of Chandrasekaran et al.~\cite[\S2.2, (6)--(7)]{Bethe} at marginal $y/(1+y)$, following~\cite[Proposition~1]{SWW}. The defect weights are obtained by multiplying the full weights by $1+yZ$. Such insertions allow degree-one vertices at the specified sites, as in the expansion for local observables in Mori~\cite[Lemmas~14--15]{Mori}. We give the direct evaluation, retaining a possible edge between the defects in the product.
+
+\begin{lemma}\label{lem:identity}
+For either class,
+\[
+ I_X(z)=\tau(y)^N(1-y^2)^{-f_X}\loopser_X(y),\qquad
+ i_k(X)=[y^k]\K(y)(1-y^2)^{-f_X}\loopser_X(y).
+\]
+\end{lemma}
+\begin{proof}
+In the expectation, adjacent vertices with value one give a zero factor. The all-$(-y)$ assignment has weight
+$(1+y)^{-N}(1-y^2)^{dN/2+f_X}$, including the edge factors. Changing a full vertex to one multiplies the vertex weight by $y$ and each incident edge weight by $(1-y)^{-1}$. For a defect the vertex multiplier is $y/(1-y)$ and there is one fewer incident edge. Thus every independent set of ones contributes $z$ per selected vertex relative to the initial assignment. This proves the first identity. For the coefficient formula we use the standard residue change of variable in $I_X(z)z^{-k}\,dz/z$, with
+\[
+ \frac{dz}{z}=\frac{1+(d-1)y}{1-y}\frac{dy}{y}.
+\]
+Collecting the powers of $1-y$ and $1-y^2$ gives the second identity.
+\end{proof}
+
+A full vertex has first moment zero. Consequently a nonempty connected component of a contributing edge set either contains a cycle or is a path joining the two defects. Ignore isolated vertices in the selection. A tree with an edge has at least two leaves, so it must use both defects as leaves and have no branch vertex. Such a path has odd length $p$ and weight $-y^{p+3}$ since the two end moments equal $y^2$ and its internal moments equal $y$. Two such path components cannot coexist.
+
+For adjacent defects the empty selection and the single edge between the defects give $1-y^4$. Since $\K^+(y)(1-y^4)=\K(y)(1+y^2)$, their total contribution is $W_0+W_2$. This motivates the reference difference
+\begin{equation}\label{eq:reference}
+ \Delta_d(N,k)=W_0+W_2-[z^k]\bigl(2(1+z)^d-1\bigr)^{N/(2d)}
+             = W_0+W_2-i_k(\RR)
+\end{equation}
+at admissible orders. The first expression also makes sense for real $N$ by binomial expansion.
+
+\subsection{Comparing coefficients}
+Suppose $A\ge1$. For $0\le L\le k$ set
+\begin{equation}\label{eq:fall}
+ p_L(h)=\frac{\binom{k-L}{h}}{\binom{A+k-L-1}{h}},
+ \quad 0\le h\le k-L,\qquad
+ q_L=\frac{k-L}{A+k-L-1}.
+\end{equation}
+Set $p_L(h)=0$ for $h>k-L$, and take $q_k=0$ if the fraction is undefined. In the estimates below $A>1$.
+
+\begin{lemma}\label{lem:ratios}
+If $U_j=W_j$ or $V_j$, then $U_{L+h}\le U_L p_L(h)$ and
+$p_L(h+j)\le p_L(h)q_L^j$ for $h,j\ge0$. In particular, $q_L$ is nonincreasing in $L$. For $H=\K$ or $\K^+$ and any integer $0\le t\le A$,
+\begin{equation}\label{eq:positive}
+ 0\le [y^{k-L-h}]H(1-y)^t\le U_L p_L(h)
+\end{equation}
+with the corresponding choice of $U$. For a series $E$ starting in degree at least $L$ and $r\ge q_L$, $r>0$, one also has
+\begin{equation}\label{eq:norm}
+ \big|[y^k]HE\big|\le U_L r^{-L}\nrm E,
+ \qquad \nrm E=\sum_i |[y^i]E|r^i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $(1-y)^{-A}$ the coefficient at $m-h$ divided by the one at $m$ is $\binom{m}{h}/\binom{A+m-1}{h}$. It increases weakly with $m$, as is seen by writing the ratio as a product of $h$ fractions. Thus convolution with the remaining nonnegative factors preserves the bound at $m=k-L$. Each further factor is at most $q_L$. Removing $t$ inverse factors of $1-y$ leaves a nonnegative series whose coefficients can only increase when the factors are restored. This proves \eqref{eq:positive}. Summation against the absolute coefficients of $E$ gives \eqref{eq:norm}.
+\end{proof}
+
+The norm is submultiplicative. Whenever only the coefficient at $k$ is needed we may truncate after degree $k$ before taking norms.
+
+\subsection{Finiteness and the first two sizes}
+For fixed $d,k$ the term of degree four is the earliest possible nonconstant term in \eqref{eq:loops}. A connected contributing edge set of at most $k$ vertices has $O_{d,k}(N)$ possible placements, by choosing a root and exploring a connected set in bounded degree. Each such term has norm $O_{d,k}(r^4)$ at $r=k/A$. Disjoint collections are bounded by the geometric sum over ordered lists, so $\nrm{\loopser_X-1}=O_{d,k}(Nr^4)$ after truncation. Uniformly over the graph pair, \eqref{eq:norm} with $L=2$ now gives
+\[
+ \frac{i_k(G)-i_k(R)}{W_2}=1+O_{d,k}(N^{-1})
+ \quad(N\to\infty).
+\]
+Indeed the leading difference from $(1-y^2)^{-1}$ is $y^2$ and the remaining norm is $O_{d,k}(Nr^4)$. This proves finiteness.
+
+The difference at $k=2$ is one. For triples, inclusion-exclusion in a triangle-free graph gives
+\[
+ i_3(X)=\binom N3-(N-2)|E(X)|+\sum_v\binom{\deg_X(v)}2.
+\]
+Hence the difference is $N-2d$. Deleting an edge of $K_{d,d}$ realizes equality at $2d$. Thus $B_d(2)=0$ and $B_d(3)=2d$.
+\section[The cubic comparison]{The cubic comparison and its witnesses}\label{sec:cubic}
+
+In this section $d=3$, $k\ge4$, and $\bound$ denotes the right side of \eqref{eq:cubic}. We will write $B=\bound$ until the end of the cubic proof. We first separate the graph estimates from the arithmetic needed to locate the boundary. The regular estimate below is also a consequence of~\cite[Theorem~1.1]{MM}.
+
+\begin{proposition}\label{prop:cubic}
+For admissible $N\ge B+6$, and also for $N=B$ if $k\ge20$,
+\begin{equation}\label{eq:cup}
+ i_k(G)\ge W_0+W_2,\qquad i_k(R)\le i_k(\RR).
+\end{equation}
+At $N=B$ there are deficient graphs with
+\begin{equation}\label{eq:cwit}
+ i_k(G)-i_k(\RR)\le
+ \begin{cases}
+ \Delta_3(B,7),&k=7,\\
+ \Delta_3(B,k)+40B W_8,&k\ge8 .
+ \end{cases}
+\end{equation}
+For $k=4,5,6$ there are witnesses at $B$ with respective differences $-5,-86,-1681$.
+\end{proposition}
+
+\subsection{Counting connected edge sets}
+Throughout this section we discard selections with a full vertex of selected degree one, since their weight is zero. This restriction matters even in $K_{3,3}$, where a square admits four extensions by a single dangling edge, all of weight zero. Only vertices incident to selected edges enter the counts. In the cubic case a full vertex of selected degree two or three contributes $y$ or $y(1-y)$. A defect of selected degree one contributes $y^2$. At a defect of degree two split the moment into $y+y^2(1-y)$. Call the second summand a mark, and mark a degree-one defect obligatorily. Thus a remaining selection with $v$ incident vertices, $m$ marks and $e'$ edges has weight
+\[
+ (-1)^{e'}y^{v+m}(1-y)^t,
+\]
+where $t$ counts vertices whose selected degree plus mark is three. We need only terms with $t\le v\le k$. If $N\ge4k-1$, then $A\ge k$ and \eqref{eq:positive} applies. In particular, for estimates relative to $W_L$ or $V_L$, a term starting at degree $L+h$ costs at most $p_L(h)$. Any further power costs at most $q_L$. A positive sign before extraction therefore gives a nonnegative coefficient.
+
+In a connected edge set containing a cycle, choose a shortest cycle in the \emph{selected} edges, breaking ties by a fixed order. This cycle has no selected chord. It can have chords in the ambient graph.
+
+\begin{lemma}\label{lem:count}
+Fix the chosen cycle of length $L$ and a mark set. With $h$ incident vertices off the cycle, the number of connected selections having no full vertex of selected degree one is at most
+\[
+ D_{L,0}=1,\quad D_{L,h}=3^h\sum_{s=1}^{\min(L,h)}\binom Ls\quad(h\ge1).
+\]
+With no marks, the bounds for $h=1$ and for $(L,h)=(4,2)$ can be replaced by $2$ and $10$, respectively.
+\end{lemma}
+\begin{proof}
+Delete the vertices of the cycle from the selection, keeping any isolated vertices off the cycle. For each of the $s$ remaining components choose a first attachment to the cycle by a fixed order. Each cycle vertex has at most one available outward edge. Thus choosing the $s$ attachment vertices on the cycle specifies the initial edges of an exploration. Visit their off-cycle endpoints and explore in a deterministic order. At every newly reached unmarked vertex, a parent edge has already been used and a nonempty subset of at most two other edges must be selected. A marked vertex has at most one other edge and may stop. At most three choices suffice in either case, including decisions on edges back to the cycle. Previously decided edges impose consistency conditions. This gives the bound.
+
+Without marks, a single extra vertex needs at least two contacts with the cycle. Two of them give a cycle of length at most $2+L/2$, so $L=4$. There is at most one choice on each side of a square. For two extra vertices at a square, placing both on the same side would require four attachments to two available slots. If they are on opposite sides and nonadjacent, all four slots are needed and there is at most one possibility. If adjacent, choose a nonempty subset of the two slots on each side. These choices specify the new vertices, giving at most $3^2$ further possibilities.
+\end{proof}
+
+The generating function and an upper bound on the number of $L$-cycles divided by the order are
+\begin{equation}\label{eq:DL}
+ \sum_{h\ge0}D_{L,h}q^h=1+\frac{(1+3q)^L-1}{1-3q},
+ \qquad \alpha_L=\frac{3\cdot2^{L-2}}{2L}.
+\end{equation}
+For the second bound, trace a nonbacktracking path of length $L-1$, close the cycle if possible, and divide by $2L$. All cycle lengths are even. For a graph of girth at least $g$ with $g$ even, the total weight of connected cyclic selections, counting a term by $q^{v+m}$, is at most
+\begin{equation}\label{eq:major}
+ Nq^g C_g(q),\qquad
+ C_g(q)=\alpha_g\frac{(1+3q)^{g+1}}{(1-3q)(1-4q^2(1+3q)^2)}
+ \qquad (0\le q\le1/10).
+\end{equation}
+Indeed the possible marks contribute a factor at most $(1+q)^2\le1+3q$. Bound the series in \eqref{eq:DL} by $(1+3q)^L/(1-3q)$ and sum the lengths, using $L\ge g$ in the denominator of $\alpha_L$. After factoring out $q^g$, the same calculation bounds the sum of $q^{v+m-g}$ by $NC_g(q)$, including at $q=0$.
+
+At most $2^{p-1}$ paths of length $p$ join the defects, since the last endpoint is prescribed. Thus the sum for connected paths is at most $q^4/(1-4q^2)$. If $M<1$ bounds the sum for a single component, a nonempty collection of extra components costs at most $M/(1-M)$. This follows by summing over ordered lists and allowing repetitions, which can only increase the bound.
+
+\subsection{Uniform numerical bounds}
+In the exclusion range ($N\ge B+6$, or $N\ge B$ when $k\ge20$) we have
+\begin{equation}\label{eq:smallq}
+ N\ge4k-1,\qquad q=q_4\le 1/10,\qquad Nq^4\le1/250.
+\end{equation}
+For the witnesses $N=B$ with $k\ge8$ the same statements hold with $q=q_8\le1/30$. To see this for $k\ge20$, observe that
+\[
+ B>(9k^2-29k)/6\ge5k^2/4.
+\]
+For every $L\le k$,
+\[
+ q_L\le\frac{k-L}{N-3k}\le\frac{1}{5k/4-3},\qquad
+ Nq_L^4\le\frac{5/4}{k^2(5/4-3/k)^4}.
+\]
+The second inequality follows by monotonicity of $N/(N-3k)^4$. The sharper $q_8$ bound follows from $5k^2/4-32k+232>0$. For $4\le k<20$ direct substitution suffices, using the smallest $N$ in each range. In particular, for exclusions, \eqref{eq:major} gives a common single-component bound
+\begin{equation}\label{eq:M}
+ Nq^4C_4(q)+q^4/(1-4q^2)<M,\qquad M=0.035.
+\end{equation}
+
+We record two refinements at the first component of a selection. For each even $4\le L\le k$ let
+\begin{align}
+ E_L&=2p_L(1)+\sum_{h\ge2}D_{L,h}p_L(h)
+       +3\sum_{h\ge1}D_{L,h}p_L(h+1),\label{eq:EL}\\
+ D&=2q+10p_4(2)+\sum_{h\ge3}D_{4,h}p_4(h)
+       +\sum_{\substack{6\le L\le k\\L\ {\rm even}}}
+            \alpha_L\sum_{h\ge0}D_{L,h}p_4(L-4+h).\label{eq:D}
+\end{align}
+All sums terminate by \eqref{eq:fall}. Here $E_L$ bounds extensions of a given cycle by at least one new vertex. The last summand of \eqref{eq:EL} allows three nonempty mark sets, each with at least one additional power. The quantity $D$ is used below for regular graphs, where there are no marks.
+
+\begin{lemma}\label{lem:numeric}
+In the exclusion range, $E_L<0.87$ and $D<0.32$.
+\end{lemma}
+\begin{proof}
+For $4\le k<20$, both expressions are nonincreasing in $N$. At $N=B+6$ their respective maxima over the indicated indices are $82/95$ and $3244873/10424128$, obtained by the sums in \eqref{eq:EL}--\eqref{eq:D} at $k=6$ and $k=9$.
+
+For $k\ge20$, write $z_0=3q_L$ and $s=Lz_0$. Then $z_0\le3/22$ and $s\le15/22$, using $L(k-L)\le k^2/4$. Replacing falling ratios by powers gives
+\[
+ E_L\le \frac{1+z_0}{1-z_0}(\exp(s)-1)-s+2q_L<0.87.
+\]
+The right side is increasing in both variables. At the endpoint use $\exp(15/22)<2$, for instance by bounding the terms from degree three by a geometric series. For $D$, put $z_1=3q$. Equations \eqref{eq:DL} and \eqref{eq:major}, omitting the mark factor, give
+\[
+ D\le 2q+10q^2+\frac{(1+z_1)^4-1}{1-z_1}-4z_1-10z_1^2
+       +\frac{4q^2(1+z_1)^6}{(1-z_1)(1-4q^2(1+z_1)^2)}.
+\]
+This series has nonnegative coefficients and its value at $q=1/22$ is below $0.18$.
+\end{proof}
+\subsection{The deficient lower bound}
+We prove the first inequality in \eqref{eq:cup} by comparing $\loopser_G$ with $1-y^4$ after multiplication by $\K^+$. For each simple cycle of length $L\le k$ reserve the selection of its edges alone with no marks. Its positive coefficient contribution is $V_L$. The same selection with marks on the cycle still has positive sign and costs at most $(1+q)^2 V_L$ in total, including the unmarked choice.
+
+Assign each other cyclic selection to one cyclic component and then to a shortest cycle in it. At a fixed cycle, the one-component selections with extra vertices cost at most $E_L V_L$ in absolute value. For disconnected selections the bound per cycle is
+\[
+ \big((1+q)^2+E_L\big)\frac{M}{1-M}V_L.
+\]
+Indeed, in \eqref{eq:positive} we can retain the falling ratio for the chosen component and use $q_L\le q$ for every additional power.
+
+If the defects are adjacent, the edge joining them contributes $-V_4$. Any longer defect path becomes a simple cycle upon adding that edge. The association is injective and a path closing to a cycle of length $L$ costs $V_{L+2}\le q^2V_L$. Thus the total possible loss at the reserved cycle, as a fraction of $V_L$, is at most
+\[
+ 0.87+(1.21+0.87)\frac{0.035}{1-0.035}+0.01<1.
+\]
+If the defects are nonadjacent, all path-only contributions together cost at most $V_4\cdot4q^2/(1-4q^2)<V_4$. In either case we obtain $i_k(G)\ge V_0-V_4=W_0+W_2$.
+
+\subsection{The regular upper bound}
+For one complete block, \lref{lem:identity} gives
+\begin{equation}\label{eq:block}
+ \loopser_{K_{3,3}}=1+y^4 f(y),\qquad
+ f(y)=9+6y-16y^2+12y^3+21y^4-16y^5-6y^6+6y^7-y^8.
+\end{equation}
+Remove the common complete components of $R$ and $\RR$, leaving $m$ vertices in each remainder. If $m=0$ we are done. Otherwise the remainder of $R$ has at most $m$ squares. We use the vertex count of McKay and Wanless~\cite[proof of Theorem~7, (10)]{MW}. At a vertex, each of the three pairs of neighbors has at most two further common neighbors. If two pairs attain two, all three neighbors have identical neighborhoods, forcing a complete component. Thus each vertex belongs to at most four squares, which proves the claim.
+
+Compare the terms with one component in the remainders, taking $y^4 f(y)$ as a single choice on each complete block. On the noncomplete side their absolute coefficient contribution is at most $(1+D)m W_4$ by \eqref{eq:D}. On the complete side the leading contribution is $1.5m W_4$. By \eqref{eq:block} at $q\le1/10$, the negative terms cost at most $0.03mW_4$ and the sum of absolute values costs at most $1.7mW_4$. These bounds follow by evaluating the negative part and absolute coefficient polynomial of $f$ at $1/10$ and dividing by six.
+
+Terms supported only on the common blocks cancel. In every remaining term with at least two choices, designate a first one in the remainder. Its total cost on either side is at most $1.7mW_4$. For further choices use~\eqref{eq:M}. Grouping the complete blocks is allowed here since each costs at most $6\cdot1.7q^4$, while the connected choices outside those blocks cost at most $C_4(q)q^4$ per vertex. The sum over both types is at most $C_4(1/10)Nq^4<M$. Consequently the two sides together lose at most $3.4mW_4 M/(1-M)$ to such terms. The comparison follows from
+\[
+ 1.5-0.03-(1+0.32)-3.4\,\frac{0.035}{1-0.035}>0.
+\]
+
+\subsection{Deficient witnesses at every required order}
+Begin with a cubic graph on $B-2$ vertices and replace a single edge by a path of length three. The two new vertices lie on opposite sides, are adjacent, and are the only defects. Girth cannot decrease.
+
+We specify a cubic block by its side size $m$ and a permutation $\pi$ of $\{0,\ldots,m-1\}$. Join row $i$ to columns $i,i+1,\pi(i)$ modulo $m$. For $k=4,5,6$ use $m=5,8,14$ respectively with $\pi(i)=i+3\bmod m$, and subdivide $(0,0)$ twice. After subdivision the count is
+\begin{equation}\label{eq:left}
+ \sum_{\substack{S\subseteq L\\ |S|\le k}}
+   \binom{|L|-|\Gamma(S)|}{k-|S|}
+\end{equation}
+where $L$ is the left part and $\Gamma(S)$ the neighbor set of $S$. We take $\binom ab=0$ for $b>a\ge0$. Subtraction of $[z^k](1+6z+6z^2+2z^3)^{B/6}$ gives the three stated differences.
+
+For $k\ge7$ use the four blocks in Table~\ref{tab:blocks}. The existence of Hamiltonian cubic bipartite graphs of girth at least eight at these orders also follows from the census in~\cite[Table~1 and Lemma~2.5]{BGM}. We verify these particular permutations directly. The finite check consists of verifying that every row has three neighbors, any two rows meet in at most one column, and any three pairwise intersecting rows have a common column. The last test rules out a six-cycle once squares are excluded. Thus each block has girth at least eight.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+$m$ & $\pi(0),\ldots,\pi(m-1)$\\
+\midrule
+15 & $4,6,11,7,9,14,10,12,2,13,0,5,1,3,8$\\
+17 & $14,6,12,7,0,15,13,11,2,4,1,5,16,9,3,10,8$\\
+18 & $14,16,10,8,11,2,13,15,1,17,7,0,9,3,5,12,4,6$\\
+23 & $7,20,22,12,1,21,14,19,15,3,6,8,16,18,2,5,0,9,4,10,17,13,11$\\
+\bottomrule
+\end{tabular}
+\caption{Permutations for the cubic construction before subdivision.}\label{tab:blocks}
+\end{table}
+
+The required side size $B/2-1$ is $23$, $32$ or $41$ for $k=7,8,9$, respectively. Use $32=15+17$ and $41=18+23$. For $k\ge10$ it is at least $53$ and congruent to $2$ modulo three. The five sizes
+\[
+ 47,\ 50,\ 53,\ 56,\ 59
+ \quad\text{are}\quad
+ 15+15+17,\ 15+17+18,\ 15+15+23,\ 15+18+23,\ 18+18+23.
+\]
+Adding copies of size $15$ covers every required larger size.
+
+For $k=7$ no cyclic term contributes. The same is true for a defect path longer than one edge, since it would close to a cycle and cost two more powers. For $k\ge8$ put $q=q_8$. By \eqref{eq:major}, a designated cyclic component costs at most $B V_8 C_8(q)$, where $C_8(1/30)<32$. The sum for one additional component is at most
+\[
+ 32B q^8+q^4/(1-4q^2)<0.001.
+\]
+As $V_8\le W_8/(1-q^2)$, the entire cyclic contribution is bounded above by $40B W_8$. Additional path-only terms have negative sign. This finishes the proof of Proposition~\ref{prop:cubic}.
+\section[The cubic signs]{Certifying the signs in the cubic problem}\label{sec:sign}
+
+It remains to compare explicit coefficients. All inequalities in this section are between integers or rationals, or follow from signs of polynomial coefficients. We treat a finite set of values of $k$ first. Even there we must exclude infinitely many orders $N$.
+
+\subsection{A polynomial in the number of added blocks}
+Let $w_j=[y^j]\K$ and $r_j=[z^j](1+6z+6z^2+2z^3)^{N/6}$. Logarithmic differentiation gives the recurrences
+\begin{align}
+ j w_j&=(A+4-2j)w_{j-1}+(3A+N+j-2)w_{j-2}
+            +2(A+N+j-4)w_{j-3},\label{eq:wr}\\
+ j r_j&=\sum_{i=1}^3\bigl(i(N/6+1)-j\bigr)c_i r_{j-i},
+             \qquad(c_1,c_2,c_3)=(6,6,2).\label{eq:rr}
+\end{align}
+In each case the initial value is one and negative indices give zero. In particular $W_h=w_{k-h}$ and $\tri=w_k+w_{k-2}-r_k$.
+
+For fixed $k$, $\tri$ is a polynomial in $N$ of degree at most $k$, by the binomial theorem. Write $Q_k(j)=\Delta_3(B+6+6j,k)$ and $\nabla Q(j)=Q(j+1)-Q(j)$. Then
+\[
+ Q_k(j)=\sum_{h=0}^k(\nabla^h Q_k)(0)\binom{j}{h}.
+\]
+For $4\le k\le124$ the following finite calculation gives $Q_k(j)>0$ for every integer $j\ge0$. Form the row $Q_k(0),\ldots,Q_k(k)$ using \eqref{eq:wr}--\eqref{eq:rr}. Record its first entry and repeatedly replace the row by successive differences until it is empty. All $121$ initial entries $Q_k(0)$ are positive. Among the $7\,865$ recorded entries, $242$ are zero and all others are positive. The upper bounds in \eqref{eq:cwit} are strictly negative for $7\le k\le124$ by the same recurrences. Table~\ref{tab:finite} gives the first comparisons. This proves both required signs through $k=124$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & $B$ & Upper bound at $B$ & $B+6$ & Lower bound at $B+6$\\
+\midrule
+4 &12 & $-5$ &18 &24\\
+5 &18 & $-86$ &24 &18\\
+6 &30 & $-1\,681$ &36 &306\\
+7 &48 & $-31\,974$ &54 &86\,904\\
+8 &66 & $-1\,125\,454$ &72 &3\,189\,331\\
+9 &84 & $-93\,063\,248$ &90 &28\,082\,574\\
+\bottomrule
+\end{tabular}
+\caption{The upper bound applies to the constructed pair. The lower bound applies to every pair. The sign convention is $i_k(G)-i_k(R)$.}\label{tab:finite}
+\end{table}
+
+\subsection{Truncating the complete-block polynomial}
+Let $k\ge125$ and $N\ge B$ be admissible. We now have $q_4\le1/100$ and $Nq_4^4\le1/1000$ by the bounds in \sref{sec:cubic}. Define
+\begin{align*}
+ T={}& W_2-\ff32 NW_4-NW_5+\ff83 NW_6-2NW_7\\
+     &\quad-\ff98 N(N-6)W_8-\ff32 N(N-6)W_9,\\
+ E={}&4NW_8+5N^2W_{10}+N^3W_{12}.
+\end{align*}
+
+\begin{lemma}\label{lem:TE}
+One has $|\tri-T|\le E$.
+\end{lemma}
+\begin{proof}
+Expand $(1+y^4f(y))^{N/6}$ from \eqref{eq:block}. The linear term through degree seven and the quadratic term through degree nine give exactly the terms subtracted from $W_2$ in $T$. Let $g$ have the absolute coefficients of $f$ and use $g_i=[y^i]g$. At $q=1/100$, direct substitution gives
+\[
+ g(q)<10,\qquad \sum_{i\ge4}g_iq^{i-4}<24,\qquad
+ \sum_{i\ge2}([y^i]g^2)q^{i-2}<360.
+\]
+By \lref{lem:ratios} the omitted linear and quadratic terms cost at most $4NW_8$ and $5N^2W_{10}$, respectively. For the terms of order at least three, use $\binom{N/6}{j}\le(N/6)^j/j!$. Their total cost is at most
+\[
+ W_{12}\frac{(10N/6)^3}{6}
+ \sum_{h\ge0}(10Nq_4^4/6)^h < N^3 W_{12}.
+ \qedhere
+\]
+\end{proof}
+
+\subsection{Eliminating the shifted coefficients}
+Write $P=P_3(k)$. The residue of $81k^2-261k+652$ modulo $324$ has period $36$, with minimum $4$ and maximum $310$ on $0\le k<36$. Since $P/6=(81k^2-261k+652)/324$ and $B=6\lfloor P/6\rfloor$ for the current $k$,
+\begin{equation}\label{eq:lattice}
+ P-B\ge2/27,\qquad B+6-P\ge7/27.
+\end{equation}
+It suffices to prove the two strict signs in Table~\ref{tab:forms}. The additional term in the second row allows for the witness error.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Purpose & $k$ & $N$ & Form required positive\\
+\midrule
+Exclusion & $125+u$ & $P+7/27+v$ & $T-E$\\
+Attainment & $125+u$ & $P-2/27-v$ & $-T-E-40NW_8$\\
+\bottomrule
+\end{tabular}
+\caption{The first row uses $u,v\ge0$. The second needs $u\ge0$ and $0\le v<6$, since $P-B<6$.}\label{tab:forms}
+\end{table}
+
+View each form as a linear combination of the $W_j$. For $j=2,\ldots,13$ in order, multiply the entire current form by $k-j$ and use \eqref{eq:wr} to replace
+\begin{equation}\label{eq:elim}
+\begin{aligned}
+ (k-j)W_j={}&(N-5k+2j+5)W_{j+1}+(4N-8k-j+1)W_{j+2}\\
+             &+2(2N-2k-j-3)W_{j+3}.
+\end{aligned}
+\end{equation}
+All multipliers are positive. The result has just three coefficients, on $W_{14}, W_{15}, W_{16}$. In the second row substitute $v=6z/(1+z)$ and multiply these coefficients by $(1+z)^{12}$. The variables in both tests now range over the nonnegative quadrant.
+
+The finite expansions in \eqref{eq:elim} give polynomials of bidegree $(22,12)$ in both rows. In the first row each polynomial has $167$ nonzero coefficients and in the second each has $299$. All these coefficients are positive, including every constant term. Appendix~\ref{sec:verify} specifies an integer implementation. Since $W_{14},W_{15},W_{16}$ are positive at all orders under consideration, the two original forms are positive. By \lref{lem:TE} and Proposition~\ref{prop:cubic}, this proves exclusion at every $N\ge B+6$ and strict attainment at $B$.
+
+\begin{proof}[Conclusion of \tref{thm:cubic}]
+The finite and infinite ranges together with $k=2,3$ give \eqref{eq:cubic}. The exception at $108$ makes $109$ sharp. Write $T_3(k)=(9k^2-29k)/6$. For a period $p$ of the eventual residual, $(T_3(k+p)-T_3(k))/6$ must be integral for every sufficiently large $k$, and this suffices since translation by a multiple of six commutes with rounding. Its slope $p/2$ must be integral, and its constant term requires $36\mid p(9p-29)$. For even $p$ the second factor is coprime to six. Thus $36\mid p$ and $36$ works.
+\end{proof}
+\section[Comparison for fixed degree]{A uniform graph comparison for fixed degree}\label{sec:general}
+
+We return to general $d$. Fix $\gamma>0$ and suppose $N\ge\gamma k^2$. All bounds in this section are uniform in $N$ as $k\to\infty$, with constants allowed to depend on $d$ and $\gamma$. Define the smallest normalized gap and its reference value by
+\begin{equation}\label{eq:gap}
+ \Mstar=\frac{\min_{G}i_k(G)-\max_R i_k(R)}{W_2},
+ \qquad S_d(N,k)=\frac{\Delta_d(N,k)}{W_2}.
+\end{equation}
+The two extrema are taken separately at the same order. In particular $M_d(N,k)\le0$ is exactly the condition for this order to qualify.
+
+\begin{proposition}\label{prop:general}
+There is a constant $C_{d,\gamma}>0$ such that for all sufficiently large $k$ in the stated range, $\RR$ maximizes $i_k(R)$ and every deficient graph satisfies
+\[
+ i_k(G)\ge W_0+W_2.
+\]
+Equality in the latter bound holds precisely when the defects are adjacent and there is no cycle of length at most $k$. At every admissible order in the range,
+\begin{equation}\label{eq:uniform}
+ 0\le \Mstar-S_d(N,k)\le C_{d,\gamma}k^{-4}.
+\end{equation}
+\end{proposition}
+
+The regular conclusion also follows from~\cite[Theorem~3]{DJP}. Our proof uses the same comparison with a bare cycle as in the cubic case. We can now afford constants that depend on the degree, but the length of the chosen cycle can still grow with $k$.
+
+\subsection{Extensions of a prescribed cycle}
+Put $r=k/A$, so $r=O(k^{-1})$, $kr=O(1)$ and $Nr^2=O(1)$. Then $q_0\le r$ in \lref{lem:ratios}. Work through degree $k$ in \eqref{eq:loops}. A moment of order at least two has norm at most $r/(1-r)$. A leaf must be a defect and contributes $y^2$. At a vertex of selected degree two the moment is $y$ at a full vertex and $y+y^2-y^3$ at a defect.
+
+\begin{lemma}\label{lem:forest}
+For a fixed shortest selected cycle of length $L\le k$, assign connected edge sets to it with a fixed rule for breaking ties. The sum of norms of the assigned terms, after removing the leading $+y^L$ from the term of the bare cycle, is $O(r)r^L$, uniformly in $L$.
+\end{lemma}
+\begin{proof}
+Only the two defects can modify the bare cycle term, so its remainder is $O(r)r^L$. Suppose a connected selection has $h\ge1$ additional vertices, where $L+h\le k$. Its norm is at most
+\[
+ r^{L+h}(1-r)^{-(L+h)}=O(r^{L+h}),
+\]
+with an extra factor $r$ if there is a leaf. The uniform constant follows from $kr=O(1)$.
+
+Root an exploration forest at the $L$ cycle vertices, using fixed root and local edge orders. As in \sref{sec:cubic}, we need count only selections with nonzero moments. Each root has at most $d-2$ possible child positions and a new vertex at most $d-1$, excluding the parent edge. In breadth-first order record the occupied positions, padding unused positions. The list of $h$ occupied positions among
+\[
+ J=(d-2)L+(d-1)h
+\]
+reconstructs the forest, since every occupied position identifies its endpoint from the graph. Every additional selected edge has an endpoint off the cycle, as a selected chord would contradict shortestness. At most $(d-1)h$ further incidence decisions suffice to specify those edges.
+
+If $h<L/2-1$, no such further edge is possible. An edge within one rooted tree gives a cycle of length at most $h+1$. An edge between trees gives one of length at most $h+1+L/2$ by taking the shorter arc of the original cycle. Both are too short. Thus a leaf exists and the relative cost, after division by $r^L$, is bounded by a constant times
+\[
+ r\sum_{h\ge1}\frac{((d-1)kr)^h}{h!}=O(r).
+\]
+Here we used $\binom Jh\le((d-1)k)^h/h!$. In the other case $L\le 2h+2\le4h$, so at most $2^{J+(d-1)h}\le 2^{6dh}$ records are possible. Their total relative cost is $O(\sum_{h\ge1}(2^{6d}r)^h)=O(r)$. This proves the lemma.
+\end{proof}
+
+\subsection{The two extremal estimates}
+There are at most $Nd^L$ cycles of length $L$ and $d^p$ paths of length $p$ from one prescribed defect to the other. By \lref{lem:forest} the total norm of connected terms is $O(Nr^4)=O(r^2)$. Thus adding a nonempty collection of components to any designated component multiplies its bound by $O(r^2)$, using ordered lists as before.
+
+For $G$, each cycle of length $L\le k$ supplies $+y^L$. Every connected or disconnected error assigned to it has total norm $O(r)r^L$ and starts at degree at least $L$. With adjacent defects, each path of length greater than one closes to a distinct cycle using the defect edge. It costs $r^{L+2}$ against that cycle of length $L$. By \eqref{eq:norm} with $H=\K^+$ each such cycle therefore retains a strictly positive contribution of at least $(1-O(r))V_L$. If the defects are nonadjacent, comparison to $1-y^4$ leaves a positive $y^4$ against paths of total norm $O(r^6)$. This gives a strict inequality as well. With adjacent defects and no cycle of length at most $k$, the expansion through degree $k$ is exactly $1-y^4$. This proves the lower bound and the equality criterion.
+
+For the regular side remove all common complete components of $R$ and $\RR$. Consider a remainder $Y$ of order $m$ on either side and write $b_Y$ for its square count. By the same lemma,
+\[
+ \loopser_Y=1+b_Yy^4+E_Y,\qquad
+ \nrm{E_Y}=O(mr^5+mr^6+m^2r^8)=O(mr^5).
+\]
+The terms here come from square extensions, longer cycles and disconnected choices. In the remainder of $R$ each edge belongs to at most $(d-1)^2-1$ squares. Attaining $(d-1)^2$ would force all edges between the two neighborhoods, giving an isolated $K_{d,d}$ component. Counting each square four times yields a deficit of at least $md/8$ squares relative to the complete remainder. The common factor differs from one by $O(Nr^4)$ in norm. Multiplying it back preserves the leading deficit and leaves error $O(mr^5)$ starting at degree at least four. Applying \eqref{eq:norm} with $L=4$ proves strict maximality of $\RR$ if $m>0$.
+
+\subsection{Graphs at every sufficiently large admissible order}
+For any fixed even $g\ge8$ we first construct a $d$-regular graph of girth at least $g+2$. For $d\ge3$ existence at every sufficiently large even order follows also from McKay, Wormald and Wysocka~\cite[Corollary~3]{MWW}. We give a switching proof for the orders needed here, including degree two. Start with $\RR$. If the shortest cycle has length $\ell<g+2$, take an edge $uv$ on it and an edge $u'v'$ with both endpoints at distance greater than $g+2$ from both $u,v$, with $u,u'$ on the same side. Such an edge exists for all sufficiently large $N$, since two fixed-radius balls meet only boundedly many edges. Distances between components are infinite.
+
+Replace $uv,u'v'$ by $uv',u'v$. A new cycle using one new edge is long by the distance condition. If it uses both, the two old paths either run between the distant regions or connect the two original endpoint pairs separately. In the latter case each old path has length at least $\ell-1$, so the new cycle has length at least $2\ell$. Thus no new cycle has length at most $\ell$, and at least one $\ell$-cycle disappears. The count strictly decreases at each fixed shortest length, so the procedure terminates.
+
+Next choose a three-edge path $x,u,v,w$. Delete $xu,vw$ and insert $xw$, retaining $uv$. This adapts the local modification of~\cite{MB} by leaving the two middle vertices deficient and omitting the leaf added in the matching construction. The new edge was absent. Any other path from $x$ to $w$ in the remaining old edges, together with the original path, contains a cycle. That other path has length at least $g-1$. The resulting graph is therefore balanced, has adjacent defects and has girth at least $g$.
+
+For this graph, apart from $1-y^4$, the cyclic terms have total norm $O(Nr^g)$. Each longer path closes to a cycle and is covered by the same bound. Multiplication by $(1-y^2)^{-1}$ and \eqref{eq:norm} at $L=2$ give a normalized error
+\[
+ O_{d,\gamma,g}(Nr^{g-2})=O_{d,\gamma,g}(k^{4-g}).
+\]
+Taking $g=8$ proves \eqref{eq:uniform} and completes the proof of Proposition~\ref{prop:general}. More generally, choosing $g$ large enough first makes the error smaller than any prescribed inverse power of $k$, with the starting index allowed to depend on that power.
+\section[The continuous transition]{The continuous transition and the lattice}\label{sec:expansion}
+
+We now derive the coefficients of the quadratic, including its bounded term, and then go one order further. Extend $S_d(N,k)$ to real $N$ using the binomial expression in \eqref{eq:reference}. This extension refers only to the coefficient expression. The graphs continue to have integral order.
+
+\begin{theorem}[The correction term]\label{thm:correction}
+Let $d\ge2$ be fixed and use \eqref{eq:abc} and \eqref{eq:e}. For each fixed $C>0$, uniformly for real $|s|\le C$,
+\begin{equation}\label{eq:local}
+ S_d(\Pstar+s/k,k)=\frac{s-e}{ak^3}+O_{d,C}(k^{-4}).
+\end{equation}
+On the half-line $N\ge ak^2/2$, the function $S_d(N,k)$ has a real zero for all sufficiently large $k$. Every such zero lies at
+\begin{equation}\label{eq:continuous}
+ N=\Pstar+e/k+O_d(k^{-2}).
+\end{equation}
+At admissible orders in the window of \eqref{eq:local}, the same expansion holds for $\Mstar$. In particular, if $\Pstar$ is admissible, the normalized gap there is strictly positive for large $k$.
+\end{theorem}
+
+\subsection{The complete block relative to the tree}
+For the rest of the section put
+\[
+ t=1/k,\qquad x=k^2/N,\qquad 0<x\le 2/a.
+\]
+All error estimates below are uniform over this interval. Write
+\begin{equation}\label{eq:H}
+ H(y)=\frac{1}{2d}\log\bigl(2(1+y/(1-y)^d)^d-1\bigr)-\log\tau(y),
+ \qquad H_j=[y^j]H.
+\end{equation}
+By \lref{lem:identity} the complete blocks contribute $\exp(NH)$, and
+\begin{equation}\label{eq:Sn}
+ S_d(N,k)=1-\frac{[y^k]\K(y)(\exp(NH(y))-1)}{W_2}.
+\end{equation}
+To see the extension to real $N$, multiply by $W_2$. Both sides are then polynomials in $N$ agreeing at infinitely many admissible orders, and $W_2>0$ throughout the range for large $k$. The series $H$ starts in degree four, with
+\begin{equation}\label{eq:hj}
+ \frac{1}{a}(H_4,H_5,H_6,H_7)=
+ \left(1,\frac{2(d-2)}3,-\frac{(d-2)(5d+17)}{18},
+ \frac{4(d-2)(d^2-2d+12)}{45}\right).
+\end{equation}
+To check the expansion, set $p_0=1$ and
+$p_j=2\sum_{i=1}^j\binom di\binom{di+j-i-1}{j-i}$ for $j\ge1$. These are the coefficients inside the first logarithm. Its coefficients $l_j$ satisfy
+$j l_j=jp_j-\sum_{i=1}^{j-1} i l_i p_{j-i}$.
+Subtracting $[y^j]\log\tau$, which equals $1/j$ for odd $j$ and $(d-1)/j$ for even $j$, from $l_j/(2d)$ yields \eqref{eq:hj}.
+
+Take $r=k/A=O(k/N)$. The series $H$ is analytic in a fixed neighborhood of zero for fixed $d$, so $\nrm H=O_d(r^4)$ and the tail from each fixed order $j\ge4$ is $O_d(r^j)$. In \eqref{eq:Sn} retain $NH$ through degree seven and $N^2H^2/2$ through degree nine. By \eqref{eq:norm} the normalized cost of everything omitted is
+\begin{equation}\label{eq:trunc}
+ O_d\bigl(Nr^6+N^2r^8+N^3r^{10}\bigr)=O_d(t^4).
+\end{equation}
+The three terms come from the two Taylor tails and the exponential series starting at its third power. Here $Nr^2$ stays bounded even when $N/k^2$ is unbounded.
+
+\subsection{A short ratio calculation}
+Define $D_j=[y^j]\bigl(\K(y)/(1+(d-1)y)\bigr)$ and set $v_j=D_{j-1}/D_j$, with $v_0=0$. Differentiating the quotient gives
+\[
+ jD_j=A D_{j-1}+(A+(d-2)N+j-2)D_{j-2}.
+\]
+Using $W_h=D_j+(d-1)D_{j-1}$ for $j=k-h$ yields
+\begin{equation}\label{eq:exactRatio}
+ (k-h)\frac{W_h}{W_{h+1}}=
+ N-k+1-(d-1)h+
+ \frac{d((d-2)h-1)v_{j-1}}{1+(d-1)v_{j-1}}.
+\end{equation}
+The same binomial comparison as before gives $v_j\le r$ for $0\le j\le k$. For fixed $h$ and $j=k-h$, write
+\[
+ v_{j-1}=\frac{j-1}{A+(A+(d-2)N+j-3)v_{j-2}}
+        =xt+O_d(xt^2).
+\]
+Here $A/N=1+O_d(t)$ and $v_{j-2}=O_d(xt)$ uniformly even as $x$ tends to zero. Thus
+$\displaystyle W_{h+1}/W_h=xt\bigl(R_h(x,t)+O_d(t^4)\bigr)$, where
+\begin{equation}\label{eq:ratio}
+ R_h(x,t)=\frac{1-ht}
+ {1-xt+(1-(d-1)h)xt^2+d((d-2)h-1)x^2t^3}.
+\end{equation}
+Here only $2\le h\le8$ is needed. In particular all denominators are bounded away from zero for large $k$.
+
+Work modulo $t^4$ and set $U_j=\prod_{h=2}^{j-1}R_h(x,t)$. The polynomial $F(x,t)=\sum_{m=0}^3F_m(x)t^m$ is specified by
+\begin{equation}\label{eq:F}
+ F(x,t)\equiv
+ \sum_{j=4}^7 H_j x^{j-4} t^{j-4} U_j
+ +\frac12\sum_{j=8}^9 [y^j](H^2)\, x^{j-5} t^{j-6} U_j
+ \pmod{t^4}.
+\end{equation}
+Indeed, $W_j/W_2$ contributes $(xt)^{j-2}$ times the product of ratios, and $N=1/(xt^2)$. Hence \eqref{eq:Sn}--\eqref{eq:ratio} give
+\begin{equation}\label{eq:unif}
+ S_d(N,k)=1-xF(x,t)+O_d(t^4).
+\end{equation}
+The coefficients have no negative powers of $x$. The first three are
+\begin{align*}
+ F_0(x)&=a,\qquad F_1(x)=a\left(-5+\frac{2(d+1)}{3}x\right),\\
+ F_2(x)&=a\left(6-(d+5)x+\frac{-5d^2+29d+16}{18}x^2+\frac a2x^3\right).
+\end{align*}
+In particular $a^2x^3/2$ in $F_2$ comes from the quadratic term of the exponential. Dropping this term would lower the predicted constant by $1/(2a)$, which is $1/3$ in the cubic case.
+
+\subsection{Solving for the transition}
+The derivative of $1-xF(x,t)$ with respect to $x$ is $-a+O_d(t)$ uniformly for $0\le x\le2/a$. This polynomial is positive at zero and negative at $2/a$ for small $t$. Its unique zero there tends to $1/a$. Put $n=1/x=N/k^2$. The equation for this zero becomes $n=F(1/n,t)$. The implicit function theorem at $(n,t)=(a,0)$ gives
+\[
+ n=a+bt+ct^2+et^3+O_d(t^4).
+\]
+Use a superscript $\ast$ for evaluation at $x=1/a$ and primes for differentiation in $x$. Comparing coefficients gives
+\begin{align}
+ b&=F_1^\ast,\qquad
+ c=F_2^\ast-\frac{b}{a^2}(F_1')^\ast,\notag\\
+ e&=F_3^\ast-\frac{b}{a^2}(F_2')^\ast
+      +\frac{b^2-ac}{a^3}(F_1')^\ast
+      +\frac{b^2}{2a^4}(F_1'')^\ast .\label{eq:solve}
+\end{align}
+For clarity, the last coefficient in \eqref{eq:F} can be computed as
+\begin{align*}
+ F_3(x)={}&H_4[t^3]U_4+H_5 x[t^2]U_5
+             +H_6 x^2[t]U_6+H_7 x^3\\
+           &+\tfrac12 H_4^2 x^3[t]U_8+H_4H_5 x^4 .
+\end{align*}
+Substitution in \eqref{eq:solve} simplifies to \eqref{eq:abc} and \eqref{eq:e}. The calculation takes place in $\mathbb Q(d)$ and is reproduced in the accompanying code. For $u=d-2$, the polynomial in parentheses in \eqref{eq:e} equals
+\[
+ 435u^5+2775u^4+6329u^3+5973u^2+2988u+1620,
+\]
+so $e<0$.
+
+\begin{proof}[Conclusion of \tref{thm:correction}]
+The derivative of $1-F(1/n,t)/n$ with respect to $n$ at $n=a+O(t)$ is $1/a+O_d(t)$. Substituting $N=\Pstar+s/k$ into \eqref{eq:unif} proves \eqref{eq:local}, including its sign convention. The values at $s=e-1$ and $s=e+1$ have opposite signs, so continuity gives a real zero. Every real zero in the stated range lies within $O_d(t^4)$ in $x$ of the polynomial zero by the derivative bound. Since that zero tends to $1/a$, the same precision holds in $n$. Multiplication by $k^2$ gives \eqref{eq:continuous}. Proposition~\ref{prop:general} transfers \eqref{eq:local} to the actual extremal gap wherever $N$ is admissible.
+\end{proof}
+\subsection{Rounding and exclusion of the full upper range}
+\begin{proof}[Proof of \tref{thm:general}]
+Let $N_-$ be the largest multiple of $2d$ strictly below $\Pstar$ and $N_+=N_-+2d$. The nonzero distances from $\Pstar$ to this lattice are bounded below by a positive constant depending only on $d$, since $a,b,c$ are fixed rationals. Uniformly for $|v|\le 2d$ the preceding calculation gives
+\begin{equation}\label{eq:one}
+ 1-xF(x,t)=\frac{v}{ak^2}+O_d(k^{-3}),\qquad N=\Pstar+v.
+\end{equation}
+At $N_-$ the normalized minimum is therefore strictly negative for large $k$, by \eqref{eq:uniform} and \eqref{eq:unif}. If $N_+>\Pstar$, the polynomial on the left of \eqref{eq:one} is positive by at least a constant times $k^{-2}$ at $N_+$. As $N$ increases, $x$ decreases and $1-xF(x,t)$ increases on the whole interval $0<x\le 2/a$. The uniform $O_d(k^{-4})$ error leaves a strictly positive sign at every admissible $N\ge N_+$. This use of monotonicity concerns only the approximating polynomial.
+
+If $N_+=\Pstar$, equation~\eqref{eq:local} gives a strictly positive gap of order $k^{-3}$ at $N_+$, since $e<0$. Start the preceding upper-range argument one step later. Thus in either case $N_-$ is attained strictly and every larger admissible order is excluded.
+\end{proof}
+
+We can identify the possible equalities arithmetically. The quantity $12(ak^2+bk)$ is integral since $k(k-5)$ is even. Multiplying $c$ by $36d(d-1)^2$ gives
+\[
+ 27d^6-108d^5+246d^4-336d^3+23d^2+148d+272.
+\]
+If $12c$ were integral, then $d$ and $d-1$ would both divide $272$, by evaluating this polynomial at zero and one. The only consecutive positive divisors of $272=16\cdot17$ are $1,2$ and $16,17$. For $d=17$ one has $c=211305/64$, which fails the test. Thus $\Pstar$ is never integral for $d\ge3$. At $d=2$ it is a multiple of four exactly when $k\equiv6,7\pmod{16}$. The coefficient in \eqref{eq:local} at $s=0$ is then $-e/a=96$.
+
+\subsection{Why the last cubic exception is close}
+If $k\equiv0,9\pmod{36}$, the uncorrected floor in \eqref{eq:cubic} equals $P_3(k)-2/27$. These are exactly the two closest residue classes from below. The magnitude of the next displacement is $2012/(243k)$. Equating it to $2/27$ gives $k=1006/9$, between $108$ and $117$. This suggests where to look for the last exception. Figure~\ref{fig:near} gives the exact comparison at those two indices. The proof of the last exception uses the signs in \sref{sec:sign}, independently of this approximation.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.06cm,y=0.75cm,font=\small]
+ \draw[quiet!60,line width=.45pt] (-2.6,0)--(3,0);
+ \foreach \x in {-2,-1,0,1,2,3}{
+  \draw[quiet!60] (\x,-.08)--(\x,.08);
+  \node[below=2pt] at (\x,0) {$\x$};
+ }
+ \draw[quiet,densely dashed] (0,.12)--(0,2.75);
+ \node[anchor=east] at (-2.69,2.1) {$k=108$};
+ \node[anchor=east] at (-2.69,.8) {$k=117$};
+ \foreach \y/\l/\r in {2.1/2.199/2.623,.8/-1.971/-1.608}{
+  \draw[accent,line width=2.4pt] (\l,\y)--(\r,\y);
+  \foreach \p in {\l,\r}{\draw[accent,line width=.95pt] (\p,\y-.17)--(\p,\y+.17);}
+ }
+ \node[anchor=east,accent] at (2.07,2.1) {$[2.199,\,2.623]$};
+ \node[anchor=west,accent] at (-1.49,.8) {$[-1.971,\,-1.608]$};
+ \node[anchor=west,font=\footnotesize] at (.13,3) {All pairs are excluded};
+ \node[anchor=east,font=\footnotesize] at (-.13,3) {A strict witness exists};
+\end{tikzpicture}
+\caption{Intervals for $10^3k^2 M_3(N,k)$ at the uncorrected orders $N=16\,986$ and $19\,980$. The endpoints come from $\Delta_3$ and $\Delta_3+40NW_8$, normalized by $W_2$ and rounded outwards. Both graph estimates of \sref{sec:cubic} apply at these orders since $k\ge20$, $N\ge5k^2/4$ and $N/2-1$ admits the same block construction.}\label{fig:near}
+\end{figure}
+
+\subsection{Periods of the residual}
+The rounding rule also gives an arithmetic test in every degree. An integer $p>0$ is an eventual period of $B_d(k)-ak^2-bk$ precisely when $P_d(k+p)-\Pstar$ is a multiple of $2d$ for all large $k$. Necessity follows by subtraction, and sufficiency by translation of the lattice. The difference divided by $2d$ is affine in $k$, so the test is
+\begin{equation}\label{eq:period}
+ \frac{(d-1)^2p}{8}\in\Z,\qquad
+ \frac{(d-1)^2p(p-5)}{16}+\frac{(d+1)p}{3d}\in\Z .
+\end{equation}
+In particular the least eventual periods at $d=2,3$ are $16,36$, respectively.
+
+For completeness, put $v=v_2(d)$, the exponent of two in $d$, and
+$q=3(d/2^v)/\gcd(3,d+1)$. The least period is $q$ times
+\[
+ \begin{cases}
+ 1,&d\equiv1\pmod4,\\
+ 4,&d\equiv3\pmod4,\\
+ 8,&v=4,\\
+ 2^{\max(4,v)},&v\ge1,\ v\ne4.
+ \end{cases}
+\]
+Indeed the first term of the intercept in \eqref{eq:period} has only factors of two in its denominator. The odd part of the reduced denominator of $(d+1)/(3d)$ is $q$, so $q\mid p$. For odd $d$ the remaining restrictions are automatic when $4\mid d-1$. When $d\equiv3\pmod4$, the slope forces $p$ even and then $p-5$ is odd, so the intercept requires $4\mid p$. For even $d$, the slope requires $r=v_2(p)\ge3$. The two terms of the intercept have valuations $r-4$ and $r-v$. If these differ, both must be nonnegative. If $v=4$, at $r=3$ the two terms have odd numerators over two after clearing odd denominators, so their sum is integral. These conditions are also sufficient.
+\section[Degree two]{Degree two at every set size}\label{sec:two}
+
+We first derive \tref{thm:two} from the prior matching result. We then give a self-contained calculation using the same path and cycle structure. Throughout, $P_m$ in graph notation denotes a path on $m$ vertices and $C_s$ a cycle on $s$ vertices.
+
+\subsection{Restriction of the matching boundary}
+Let $N_2(k)$ be the last \emph{edge count} in the degree-two problem of~\cite[degree-two manuscript, Theorem~1 and strict version]{MB}. Every regular graph here is a union of even cycles. Every deficient graph consists of even cycles and one path of even order, since exactly two vertices have degree one, on opposite sides. Each cycle is its own line graph up to isomorphism, and $P_m$ is the line graph of $P_{m+1}$. We therefore obtain eligible matching graphs with $N$ edges. An independent $k$-set in a line graph is a matching of size $k$ in its preimage, so $B_2(k)\le 4\lfloor N_2(k)/4\rfloor$.
+
+For $k\ge6$, $N=N_2(k)$ is divisible by four and the strict matching witnesses are $(N/4)C_4$ and $P_3\sqcup C_{N-2}$. Their line graphs realize strict attainment here. For $k=2,3,4,5$ the matching boundaries are $0,4,8,10$, respectively, with no strict wins. The triple case is settled in \sref{sec:identity}. At $N=8$ the pair $2C_4$ and $P_2\sqcup C_6$ ties at $k=4$ with four sets apiece and at $k=5$ with none. Thus
+\[
+ B_2(k)=4\fl{N_2(k)/4}.
+\]
+The restriction changes just the value at $k=5$. Since $k(k+3)$ is even, replacing $8$ by $9$ in the numerator of the matching floor has no effect. This gives \eqref{eq:two}, the sharp onset $38$ and the same eventual period $16$.
+
+The following direct verification adapts the substitution and square comparison in~\cite[degree-two manuscript, pp.~3--5]{MB}. The extremal shapes also follow from Friedland, Krop and Markstr\"om~\cite[Theorems~2.2 and~3.8]{FKM} by taking line graphs. In Theorem~3.8 use $N+1$ vertices and two leaves.
+
+\subsection{Paths and cycles}
+Let $p_m$ and $c_s$ be the independence polynomials of a path on $m$ vertices and a cycle on $s$ vertices, respectively. Set $\lambda_\pm=(1\pm\sqrt{1+4z})/2$. The path recurrence $p_m=p_{m-1}+zp_{m-2}$ and deletion of a cycle vertex give
+\[
+ p_m=\frac{\lambda_+^{m+2}-\lambda_-^{m+2}}{\lambda_+-\lambda_-},
+ \qquad c_s=\lambda_+^s+\lambda_-^s .
+\]
+We use $p_0=1$ and the algebraic values $c_0=2$, $c_2=1+2z$. The latter occur in identities involving differences of lengths. All graph cycles have length at least four.
+
+\begin{lemma}\label{lem:two}
+For $4\mid N$ the regular maximum is $c_4^{N/4}$ coefficientwise. For $N\ge8$ the deficient minimum is $p_2c_{N-2}$ coefficientwise. At $N=4$ the deficient graph is the four-vertex path.
+\end{lemma}
+\begin{proof}
+The regular graph consists of even cycles. For even $4\le a'\le b'$ the root formulas give
+\begin{align*}
+ c_{a'}c_{b'}-c_{a'+b'}&=z^{a'}c_{b'-a'},\\
+ c_4 c_{a'+b'-4}-c_{a'}c_{b'}&=
+ z^4(\lambda_+^{a'-4}-\lambda_-^{a'-4})
+       (\lambda_+^{b'-4}-\lambda_-^{b'-4}).
+\end{align*}
+The first right side has nonnegative coefficients. The second vanishes for $a'=4$ and otherwise equals $z^4(1+4z)p_{a'-6}p_{b'-6}$. Split cycles of length divisible by four into squares by the first identity. The number of cycles of length congruent to $2$ modulo four is even. Pairing them by the second identity produces only lengths divisible by four, proving the upper assertion.
+
+A deficient graph consists of one even-order path and some even cycles, since the only two endpoints are on opposite sides. Merge all cycles using the first identity. For $N\ge8$ the same root formulas give
+\[
+ p_N-p_2c_{N-2}=z^4p_{N-8},\qquad
+ p_m c_s-p_2c_{N-2}=z^4p_{m-4}c_{s-4}
+\]
+in the second identity for even $m,s\ge4$ with $m+s=N$. The path of order two already gives the proposed minimum when paired with the remaining cycle. This proves the lower assertion.
+\end{proof}
+
+The first cycle identity and the identity for $p_N-p_2c_{N-2}$ are the line-graph versions of~\cite[(2.11) and (3.17)]{FKM}.
+
+\subsection{A decreasing sum}
+Assume $k\ge4$ and $N>2k$. Under $z=y/(1-y)^2$ one has $\lambda_+=1/(1-y)$ and $\lambda_-=-y/(1-y)$. The extremal polynomials from \lref{lem:two}, divided by $\lambda_+^N$, become
+\[
+ (1+y^4)^{N/4}\quad\text{and}\quad(1+y^2)(1+y^{N-2}),
+\]
+respectively. The factor $1+y^{N-2}$ has no effect through degree $k$. From $\K=(1+y)(1-y)^{-N+2k-1}$ we get
+\[
+ W_j=\frac{(N-2j)(N-k-j-1)!}{(N-2k)!(k-j)!},\qquad 0\le j\le k.
+\]
+After division by $W_2$, the minimum minus the maximum is
+\begin{equation}\label{eq:Ti}
+ 1-\sum_{i=1}^{\lfloor k/4\rfloor}T_i(N),\qquad
+ T_i(N)=\binom{N/4}{i}\frac{N-8i}{N-4}
+       \prod_{j=3}^{4i}\frac{k-j+1}{N-k-j}.
+\end{equation}
+
+Each term is positive and strictly decreasing for real $N>2k$. Indeed its logarithmic derivative is
+\[
+ \sum_{\ell=0}^{i-1}\frac1{N-4\ell}+\frac1{N-8i}-\frac1{N-4}
+ -\sum_{j=3}^{4i}\frac1{N-k-j}.
+\]
+The last summand at $j=4i$ cancels or outweighs $1/(N-8i)$ since $k\ge4i$. Each of the $4i-3\ge i$ earlier negative summands dominates any binomial summand in magnitude, since $k+j>4(i-1)$. The term $-1/(N-4)$ makes the inequality strict.
+
+\subsection{The last admissible order}
+Set
+\[
+ X=\frac{k^2+3k+10}{4},\qquad Y=X-\frac12.
+\]
+Since $k(k+3)$ is even, the largest multiple of four strictly below $X$ is at most $Y$ and equals $4\lfloor(k^2+3k+9)/16\rfloor$. For $k\ge40$ it exceeds $2k$. At $N=X$ successive ratios $T_{i+1}/T_i$ decrease in $i$. Their factors are
+\[
+ \frac{N/4-i}{i+1},\qquad \frac{N-8i-8}{N-8i},\qquad
+ \prod_{j=4i+1}^{4i+4}\frac{k-j+1}{N-k-j}.
+\]
+The factors in the product decrease with $j$ since $X>2k+1$. We use the two rational inequalities
+\begin{equation}\label{eq:twoineq}
+ 1-T_1(X)-T_2(X)/T_1(X)>0,\qquad
+ T_1(Y)+T_2(Y)-1>0 .
+\end{equation}
+For the first, substitute $k=8+u$, and for the second $k=40+u$. Clearing denominators gives polynomials with strictly positive coefficients in $u$ in each numerator and denominator. Appendix~\ref{sec:verify} gives the integer products.
+
+The first inequality implies $\sum_iT_i(X)\le T_1(X)/(1-T_2(X)/T_1(X))<1$. The second gives $\sum_iT_i(Y)>1$. Monotonicity in $N$ proves strict attainment at the last grid point below $X$ and exclusion of every order at least $X$, for all $k\ge40$.
+
+For $4\le k\le39$ let $B$ be the right side of \eqref{eq:two}. It suffices to check $B$ and $B+4$ since $B+4>2k$ throughout. The first comparison can use the exact polynomials even when $B\le2k$. For even $s\ge2$ define
+\[
+ A(s,j)=\frac{s}{s-j}\binom{s-j}{j}
+ \quad(0\le 2j\le s),
+ \qquad A(s,j)=0\ \text{otherwise}.
+\]
+For $s\ge4$ this is $[z^j]c_s$ by the cycle recurrence, and it agrees with the convention for $c_2$. With $m=N/4$ the unnormalized difference to check is
+\begin{equation}\label{eq:twotest}
+ A(N-2,k)+2A(N-2,k-1)-
+ \sum_{\substack{b\ge0\\2b\le k\\ k-b\le m}}
+ \binom mb\binom{m-b}{k-2b}2^b4^{k-2b}.
+\end{equation}
+The $36$ comparisons at $B$ give ties at $k=4,5$ and strict negative signs for $6\le k\le39$. All $36$ signs at $B+4$ are positive. In particular $B_2(37)=368$, $B_2(38)=388$ and $B_2(39)=408$. Including the pair and triple cases from \sref{sec:identity} proves \tref{thm:two}.
+
+\section[Further questions]{Further questions}\label{sec:further}
+
+For fixed $d\ge4$, determining the last exception to \eqref{eq:fixed} would require quantitative estimates at orders where the distance to the lattice is small. The cubic proof isolates two tasks. One needs high-girth witnesses of the required sizes, and one needs an inequality that excludes every larger order. The term $e/k$ indicates which residue classes are most sensitive to the error in this comparison.
+
+A second question is to allow every even $N$ for which the two graph classes exist. When $2d\nmid N$, a union of complete blocks no longer fits. Wanless~\cite[\S4, (17)]{Wanless} treats the corresponding square-count problem. In the cubic case, for sufficiently large side size $n=N/2$ congruent to $1$ or $2$ modulo three, the maximum is $3n-6$ or $3n-9$, respectively. A bounded loss of squares can affect the constant term. Determining the last order would also require control of the higher coefficients on these residue classes.
+\appendix
+\section[Exact arithmetic]{Reproducing the exact arithmetic}\label{sec:verify}
+
+The companion archive contains the \LaTeX{} source, three primary checkers and two further arithmetic checks. The calculations use exact integers, rational numbers and polynomial identities. The displayed decimal bounds in the proof are terminating rationals. Run \mbox{\texttt{python3 -B replay.py}} from the extracted directory to regenerate the tables in a temporary directory and compare them with the supplied files.
+
+\paragraph{Cubic estimates and finite comparisons.}
+The program \texttt{cubic.py} evaluates the finite sums in \eqref{eq:EL}--\eqref{eq:D} for $4\le k<20$, checks Table~\ref{tab:blocks}, and computes \eqref{eq:left} for $k=4,5,6$. The file \texttt{cubic.csv} gives the two bounds for each $4\le k\le124$. The rows in \texttt{differences.csv} give the forward differences at the first excluded order, with step six. No rounded values enter the comparisons.
+
+\paragraph{Cubic polynomials.}
+To reproduce the six polynomials, let $\sigma=1$ for exclusion and $-1$ for attainment. In Table~\ref{tab:forms} use $6N=9k^2-29k+73+\sigma+6\sigma v$. Initialize the coefficients of $W_2,\ldots,W_{16}$ to those of
+\[
+ 24\cdot6^3\bigl(\sigma T-E-20(1-\sigma)NW_8\bigr).
+\]
+At step $j$ multiply the coefficients with indices above $j$ by $6(k-j)$. If the old coefficient at $j$ is $c_j$, add $6c_j$ times the three multipliers in \eqref{eq:elim} to positions $j+1,j+2,j+3$, respectively. Set position $j$ to zero. This uses integral arithmetic throughout. In the attainment case replace a monomial $u^iv^h$ by $6^h u^iz^h(1+z)^{12-h}$. The file \texttt{polynomials.csv} contains all $1\,398$ nonzero coefficients. The second implementation, \texttt{crosscheck.py}, works backwards from three basis vectors at indices $14,15,16$. It evaluates the original forms on a $25$ by $13$ grid. Each elimination increases the two degrees by at most $2,1$, respectively. A term starting at index $j$ with degree $p$ in $N$ has final degrees at most $2p+(j-2)+2(14-j)\le24$ and $p+14-j\le12$. The grid therefore determines every coefficient.
+
+\paragraph{Fixed degree.}
+The program \texttt{expansion.py} computes the four logarithmic coefficients, multiplies the seven series ratios in \eqref{eq:ratio} modulo $t^4$, and evaluates \eqref{eq:solve}. The indeterminate $d$ is retained throughout. The separate check in \texttt{original.py} recovers the same four coefficients in the original variable $z$.
+
+\paragraph{Degree two.}
+The program \texttt{two.py} computes \eqref{eq:twotest} at both orders, recorded in \texttt{two.csv}. To check \eqref{eq:twoineq}, put $M=4N$, $L_j=M-4j$, $R_j=M-4k-4j$ and $K_j=k-j$. In this paragraph only, use the letters
+\[
+ A=ML_8K_2K_3,\quad B=L_4R_3R_4,\quad
+ C=8L_4L_{16}\prod_{j=4}^7K_j,\quad
+ D=L_8\prod_{j=5}^8R_j .
+\]
+Then $T_1=A/B$ and $T_2/T_1=C/D$. The two numerators over $BD$ are $BD-AD-BC$ and $AD+AC-BD$ with $M=k^2+3k+10$ and $M=k^2+3k+8$, respectively. At the shifts in \sref{sec:two} the degrees of the numerators are $13,14$, each denominator has degree $16$, and every coefficient is positive.
+
+\paragraph{Scope of computation.}
+The scripts certify the finite arithmetic and the polynomial identities. The combinatorial coverage of all graph pairs and the uniform error estimates are proved in the text.
+
+\phantomsection\pdfbookmark[1]{Provenance}{prov}\section*{Provenance}
+The question and the first two cubic terms were proposed in Lunars Research Brief~03, \emph{Independent-set extremal boundaries} (unpublished, 23 December 2026). OpenAI language models assisted with the derivations, trial proofs, checking programs and preparation of this draft. The degree-two result is a consequence of~\cite{MB}. The arguments in higher degrees adapt the last-order question and parts of the witness strategy to independent sets. The formal verification in~\cite{MB} concerns matchings. The present paper provides mathematical proofs and exact arithmetic checks.
+
+\phantomsection\pdfbookmark[1]{References}{refs}\begin{thebibliography}{99}
+\small
+\bibitem{AM}
+J.~Alexander and T.~Mink.
+A new method for enumerating independent sets of a fixed size in general graphs.
+\href{https://arxiv.org/abs/1308.3242v2}{arXiv:1308.3242v2}, 2014.
+
+\bibitem{BGM}
+G.~Brinkmann, J.~Goedgebeur and B.~D. McKay.
+The minimality of the Georges--Kelmans graph.
+\href{https://arxiv.org/abs/2101.00943v2}{arXiv:2101.00943v2}, 2021.
+
+\bibitem{Bethe}
+V.~Chandrasekaran, M.~Chertkov, D.~Gamarnik, D.~Shah and J.~Shin.
+\href{https://doi.org/10.1137/090767145}{Counting independent sets using the Bethe approximation}.
+\emph{SIAM J. Discrete Math.} \textbf{25} (2011), 1012--1034.
+
+\bibitem{CC}
+M.~Chertkov and V.~Y. Chernyak.
+\href{https://doi.org/10.1088/1742-5468/2006/06/P06009}{Loop series for discrete statistical models on graphs}.
+\emph{J. Stat. Mech. Theory Exp.} (2006), P06009.
+
+\bibitem{Csikvari}
+P.~Csikv\'ari.
+Extremal regular graphs: the case of the infinite regular tree.
+\href{https://arxiv.org/abs/1612.01295v2}{arXiv:1612.01295v2}, 2017.
+
+\bibitem{DJP}
+E.~Davies, M.~Jenssen and W.~Perkins.
+\href{https://doi.org/10.1016/j.jctb.2021.07.005}{A proof of the upper matching conjecture for large graphs}.
+\emph{J. Combin. Theory Ser. B} \textbf{151} (2021), 393--416.
+
+\bibitem{MB}
+DiscreteAlias.
+\href{https://github.com/DiscreteAlias/matching-boundary/tree/3cacabb6ee390ad40765c2e793a7b4c9cdca06c8}{The matching boundary}.
+Research repository, revision \texttt{3cacabb6ee}, 2026.
+See \href{https://github.com/DiscreteAlias/matching-boundary/blob/3cacabb6ee390ad40765c2e793a7b4c9cdca06c8/degree-two/docs/Degree-Two-Clock.tex}{\emph{The degree-two matching boundary}},
+\href{https://github.com/DiscreteAlias/matching-boundary/blob/3cacabb6ee390ad40765c2e793a7b4c9cdca06c8/universal/docs/Universal-Period-Audit.tex}{\emph{The universal period of the matching boundary}} and the
+\href{https://github.com/DiscreteAlias/matching-boundary/blob/3cacabb6ee390ad40765c2e793a7b4c9cdca06c8/universal/proof/PinSeed.lean}{path modification}.
+
+\bibitem{FKM}
+S.~Friedland, E.~Krop and K.~Markstr\"om.
+\href{https://doi.org/10.37236/834}{On the number of matchings in regular graphs}.
+\emph{Electron. J. Combin.} \textbf{15} (2008), R110.
+
+\bibitem{Kahn}
+J.~Kahn.
+\href{https://doi.org/10.1017/S0963548301004631}{An entropy approach to the hard-core model on bipartite graphs}.
+\emph{Combin. Probab. Comput.} \textbf{10} (2001), 219--237.
+
+\bibitem{MM}
+S.~Mani and P.~Mittal.
+Kahn's conjecture on independent sets of a fixed size in regular graphs.
+\href{https://hexagonmath.org/2612.02552v1}{Hexagon 2612.02552v1}, 16 December 2026.
+
+\bibitem{MW}
+B.~D. McKay and I.~M. Wanless.
+\href{https://doi.org/10.37236/1349}{Maximising the permanent of $(0,1)$-matrices and the number of extensions of Latin rectangles}.
+\emph{Electron. J. Combin.} \textbf{5} (1998), R11.
+
+\bibitem{MWW}
+B.~D. McKay, N.~C. Wormald and B.~Wysocka.
+\href{https://doi.org/10.37236/1819}{Short cycles in random regular graphs}.
+\emph{Electron. J. Combin.} \textbf{11} (2004), R66.
+
+\bibitem{Mori}
+R.~Mori.
+Loop calculus for non-binary alphabets using concepts from information geometry.
+\href{https://arxiv.org/abs/1309.6550v3}{arXiv:1309.6550v3}, 2014.
+
+\bibitem{Ruozzi}
+N.~Ruozzi.
+The Bethe partition function of log-supermodular graphical models.
+\href{https://arxiv.org/abs/1202.6035v2}{arXiv:1202.6035v2}, 2012.
+
+\bibitem{SWW}
+E.~B. Sudderth, M.~J. Wainwright and A.~S. Willsky.
+\href{https://proceedings.neurips.cc/paper_files/paper/2007/file/062ddb6c727310e76b6200b7c71f63b5-Paper.pdf}{Loop series and Bethe variational bounds in attractive graphical models}.
+\emph{Advances in Neural Information Processing Systems} \textbf{20} (2007), 1425--1432.
+
+\bibitem{Wanless}
+I.~M. Wanless.
+\href{https://doi.org/10.1016/S0012-365X(99)00048-5}{Maximising the permanent and complementary permanent of $(0,1)$-matrices with constant line sum}.
+\emph{Discrete Math.} \textbf{205} (1999), 191--205.
+
+\bibitem{WF}
+Y.~Watanabe and K.~Fukumizu.
+Graph polynomials and approximation of partition functions with loopy belief propagation.
+\href{https://arxiv.org/abs/0903.4527v2}{arXiv:0903.4527v2}, 2009.
+\end{thebibliography}
+\end{document}
